@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project 3: Interactive Software Selection Guide — Group 14</title>
+<style>
+  :root {
+    --ink: #14162B;
+    --berry: #8F1C5E;
+    --cream-top: #E6DFD3;
+    --cream-bot: #FAF6EE;
+    --cyan: #58DFCE;
+    --yellow: #FFE047;
+    --pink: #FF73B8;
+    --lime: #9CE632;
+    --purple: #BA9EFF;
+    --coral: #FF8A8A;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'New York', serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--cream-top) 0%, var(--cream-bot) 30%, var(--cream-bot) 100%);
+    min-height: 100vh;
+    padding: 24px 16px 64px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  .eyebrow {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 13px; font-weight: 700; letter-spacing: 2.2px;
+    color: var(--berry); text-transform: uppercase; margin-bottom: 6px;
+  }
+  h1, h2, h3 {
+    font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800; color: var(--ink); letter-spacing: -0.4px;
+  }
+  h1 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 10px; }
+  h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 14px; }
+  .card {
+    background: var(--white);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+  .bg-yellow { background: var(--yellow); }
+  .bg-cyan { background: var(--cyan); }
+  .bg-pink { background: var(--pink); }
+  .bg-lime { background: var(--lime); }
+  .bg-purple { background: var(--purple); }
+  .bg-coral { background: var(--coral); }
+
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 26px; }
+  .btn {
+    font-family: Menlo, monospace; font-size: 13px; font-weight: 700;
+    border: 2.5px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; background: var(--white); color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink); cursor: pointer; text-decoration: none;
+  }
+  .btn:focus-visible, .opt-btn:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--berry); outline-offset: 2px;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .subcard {
+    border: 2.5px solid var(--ink); border-radius: 14px; padding: 16px;
+    background: var(--white); box-shadow: 4px 4px 0 var(--ink);
+  }
+  label { display: block; font-family: Menlo, monospace; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+  input[type="range"] { width: 100%; accent-color: var(--berry); margin-bottom: 12px; }
+  select {
+    width: 100%; padding: 10px; border: 2.5px solid var(--ink); border-radius: 10px;
+    font-family: Georgia, serif; font-size: 15px; background: #FAF6EE; margin-bottom: 12px;
+  }
+  .bar-wrap { background: #EAE4D8; border: 2px solid var(--ink); border-radius: 8px; height: 26px; overflow: hidden; margin-top: 6px; }
+  .bar-fill { height: 100%; font-family: Menlo, monospace; font-size: 12px; font-weight: 700; display: flex; align-items: center; padding-left: 8px; white-space: nowrap; }
+  .q-block { border: 2.5px solid var(--ink); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--white); }
+  .opt-btn {
+    display: block; width: 100%; text-align: left; margin-top: 8px;
+    padding: 10px 14px; border: 2px solid var(--ink); border-radius: 10px;
+    background: #FAF6EE; color: var(--ink); font-family: Georgia, serif; font-size: 15px; cursor: pointer;
+  }
+  .opt-btn.correct { background: var(--lime); font-weight: 700; }
+  .opt-btn.wrong { background: var(--coral); }
+  .feedback { margin-top: 8px; font-family: Menlo, monospace; font-size: 12.5px; font-weight: 700; }
+  footer { text-align: center; font-family: Menlo, monospace; font-size: 12px; color: #57544A; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">IT WORLD ESSENTIALS · GROUP 14 · PROJECT 3 INTERACTIVE GUIDE</div>
+  <h1>Software Selection Guide: Buy vs. Lease vs. Open-Source 🛒</h1>
+  <p style="font-size:17px; max-width:840px;">
+    Interactive companion for Galgotias University (L&amp;T EduTech). Compare 3-year Total Cost of Ownership (TCO), run the Software Recommender, explore the <strong>Bean &amp; Byte Campus Café</strong> case study, and test yourself with a 6-question quiz!
+  </p>
+
+  <nav class="nav-pills" aria-label="Guide Sections">
+    <a class="btn bg-yellow" href="#tco">👉 Start Here: 1. 3-Year TCO Calculator</a>
+    <a class="btn bg-cyan" href="#recommender">2. Software Recommender</a>
+    <a class="btn bg-lime" href="#casestudy">3. Café Case Study</a>
+    <a class="btn bg-pink" href="#quiz">4. 6-Question Quiz</a>
+    <a class="btn bg-purple" href="#glossary">5. Glossary</a>
+  </nav>
+
+  <!-- 1. INTERACTIVE 3-YEAR TCO CALCULATOR -->
+  <section id="tco" class="card bg-yellow">
+    <div class="eyebrow">👉 START HERE · INTERACTIVE 1 · TOTAL COST OF OWNERSHIP</div>
+    <h2>3-Year Software Cost Calculator (INR ₹) 💰</h2>
+    <p style="margin-bottom:14px;">Adjust the sliders (pre-loaded with our fictional <strong>Bean &amp; Byte Campus Café</strong> numbers) to see how upfront vs. recurring costs compare over 3 years:</p>
+    <div class="grid-2">
+      <div class="subcard">
+        <label for="buyUpfront">Buy — Upfront License (₹): <span id="vBuyUp">60000</span></label>
+        <input id="buyUpfront" type="range" min="10000" max="150000" step="5000" value="60000" oninput="calcTCO()">
+
+        <label for="buyMaint">Buy — Yearly Maintenance (₹/yr): <span id="vBuyM">8000</span></label>
+        <input id="buyMaint" type="range" min="0" max="30000" step="1000" value="8000" oninput="calcTCO()">
+
+        <label for="leaseMo">Lease (SaaS) — Monthly Fee (₹/mo): <span id="vLease">2500</span></label>
+        <input id="leaseMo" type="range" min="500" max="10000" step="250" value="2500" oninput="calcTCO()">
+
+        <label for="ossSetup">Open-Source — One-Time Setup (₹): <span id="vOssS">15000</span></label>
+        <input id="ossSetup" type="range" min="0" max="50000" step="1000" value="15000" oninput="calcTCO()">
+
+        <label for="ossYr">Open-Source — Hosting &amp; IT Support (₹/yr): <span id="vOssY">6000</span></label>
+        <input id="ossYr" type="range" min="0" max="30000" step="1000" value="6000" oninput="calcTCO()">
+      </div>
+
+      <div class="subcard" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3 style="margin-bottom:12px;">3-Year Total Cost Comparison</h3>
+          <div style="margin-bottom:14px;">
+            <div style="font-family:Menlo,monospace; font-size:13px; font-weight:700;">🏷️ Buy (Perpetual): <span id="tBuy">₹84,000</span> (Yr 1: <span id="y1Buy">₹68,000</span>)</div>
+            <div class="bar-wrap"><div id="bBuy" class="bar-fill" style="background:var(--cyan); width:80%;"></div></div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="font-family:Menlo,monospace; font-size:13px; font-weight:700;">☁️ Lease (SaaS): <span id="tLease">₹90,000</span> (Yr 1: <span id="y1Lease">₹30,000</span>)</div>
+            <div class="bar-wrap"><div id="bLease" class="bar-fill" style="background:var(--pink); width:90%;"></div></div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="font-family:Menlo,monospace; font-size:13px; font-weight:700;">🔓 Open-Source: <span id="tOss">₹33,000</span> (Yr 1: <span id="y1Oss">₹21,000</span>)</div>
+            <div class="bar-wrap"><div id="bOss" class="bar-fill" style="background:var(--lime); width:35%;"></div></div>
+          </div>
+        </div>
+        <div id="tcoNote" aria-live="polite" style="background:#FAF6EE; border:2px solid var(--ink); border-radius:10px; padding:10px 12px; font-family:Menlo,monospace; font-size:12px; font-weight:700;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE SOFTWARE RECOMMENDER -->
+  <section id="recommender" class="card bg-cyan">
+    <div class="eyebrow">INTERACTIVE 2 · DECISION HELPER</div>
+    <h2>Software Model Recommender 🧭</h2>
+    <div class="grid-2">
+      <div class="subcard">
+        <label for="qBudget">1. Year-1 Upfront Budget?</label>
+        <select id="qBudget">
+          <option value="low">Tight / Low upfront budget</option>
+          <option value="mid">Moderate predictable monthly budget</option>
+          <option value="high">Strong upfront budget (want 1-time purchase)</option>
+        </select>
+
+        <label for="qTech">2. Do you have in-house IT / tech skills?</label>
+        <select id="qTech">
+          <option value="yes">Yes — we can install, configure &amp; self-host</option>
+          <option value="no">No — we need plug-and-play + vendor support</option>
+        </select>
+
+        <label for="qScale">3. How fast will your team / users grow?</label>
+        <select id="qScale">
+          <option value="fast">Rapidly or seasonally (add/remove seats often)</option>
+          <option value="steady">Steady &amp; predictable for 3+ years</option>
+        </select>
+
+        <label for="qCustom">4. Need code customization or lower vendor lock-in?</label>
+        <select id="qCustom">
+          <option value="yes">Yes — code rights &amp; easier data portability</option>
+          <option value="no">No — standard vendor features work great</option>
+        </select>
+
+        <button type="button" class="btn bg-lime" onclick="recommend()">Get Recommendation →</button>
+      </div>
+      <div class="subcard" id="recResult" aria-live="polite" style="display:flex; flex-direction:column; justify-content:center;">
+        <h3>Pick your answers &amp; click "Get Recommendation"</h3>
+        <p style="margin-top:8px;">We'll weigh Cost, Tech Skills, Scalability, and Customization to suggest the strongest fit—Buy, Lease (SaaS), or Open-Source.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FICTIONAL CASE STUDY -->
+  <section id="casestudy" class="card">
+    <div class="eyebrow">INTERACTIVE 3 · FICTIONAL ILLUSTRATIVE CASE STUDY</div>
+    <h2>Bean &amp; Byte Campus Café — Weighted Scorecard ☕</h2>
+    <p style="margin-bottom:14px;">A fictional 5-staff student-run campus café with a <strong>₹40,000 Year-1 cap</strong> and one tech-savvy co-founder scored all three POS &amp; inventory options (weighted out of 10):</p>
+    <div class="grid-3">
+      <div class="subcard bg-cyan">
+        <div class="eyebrow" style="color:var(--ink);">OPTION A · BUY (PERPETUAL)</div>
+        <h3>Score: 6.25 / 10</h3>
+        <p style="font-size:14px; margin-top:6px;">3-Yr Cost: <strong>₹84,000</strong> (Yr 1: ₹68,000 — exceeds ₹40k Year-1 cap!). Good offline reliability, but high upfront hit.</p>
+      </div>
+      <div class="subcard bg-pink">
+        <div class="eyebrow" style="color:var(--ink);">OPTION B · LEASE (SAAS)</div>
+        <h3>Score: 7.70 / 10</h3>
+        <p style="font-size:14px; margin-top:6px;">3-Yr Cost: <strong>₹90,000</strong> (Yr 1: ₹30,000). Best ease-of-use &amp; modeled 24/7 plan support—ideal if the café had no tech co-founder.</p>
+      </div>
+      <div class="subcard bg-lime">
+        <div class="eyebrow" style="color:var(--ink);">OPTION C · OPEN-SOURCE ✓ WINNER</div>
+        <h3>Score: 7.85 / 10</h3>
+        <p style="font-size:14px; margin-top:6px;">3-Yr Cost: <strong>₹33,000</strong> (Yr 1: ₹21,000). Fits budget easily, allows custom student-ID discounts &amp; lower vendor lock-in.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 6-QUESTION QUIZ -->
+  <section id="quiz" class="card">
+    <div class="eyebrow">INTERACTIVE 4 · SELF-CHECK QUIZ</div>
+    <h2>6-Question Software Selection Quiz 🧠</h2>
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+      <div id="scoreBar" aria-live="polite" style="flex:1; font-family:Menlo,monospace; font-weight:700; padding:10px 14px; background:var(--yellow); border:2px solid var(--ink); border-radius:10px;">
+        Score: 0 / 0 answered (6 total)
+      </div>
+      <button type="button" class="btn bg-pink" onclick="renderQuiz()">🔄 Retake Quiz</button>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <!-- 5. GLOSSARY -->
+  <section id="glossary" class="card bg-purple">
+    <div class="eyebrow" style="color:var(--ink);">QUICK REFERENCE</div>
+    <h2>Beginner Software Selection Glossary 📖</h2>
+    <div class="grid-3">
+      <div class="subcard"><strong>TCO (Total Cost of Ownership):</strong> Full lifecycle cost—purchase, setup, training, hosting, and support.</div>
+      <div class="subcard"><strong>SaaS (Software as a Service):</strong> Cloud-hosted software leased via recurring monthly/annual subscription.</div>
+      <div class="subcard"><strong>Perpetual License:</strong> One-time fee granting a license to use a specified version indefinitely, subject to its terms.</div>
+      <div class="subcard"><strong>Open-Source (OSS):</strong> Software under OSI-approved licenses (e.g., MIT, Apache, GPL) granting rights to use, study, modify &amp; share.</div>
+      <div class="subcard"><strong>Vendor Lock-In:</strong> High cost or difficulty when trying to migrate your data away from one software provider.</div>
+      <div class="subcard"><strong>Scalability:</strong> How easily software handles growth in users, transactions, or storage without breaking.</div>
+    </div>
+  </section>
+
+  <footer>
+    Group 14 (Abhinav Pal, Samriddhi Srivastava, Tarun Verma, Sachin Kumar) · Galgotias University · L&amp;T EduTech<br>
+    Sources: <a href="https://opensource.org/osd" target="_blank" rel="noopener noreferrer" style="color:var(--berry);font-weight:700;">Open Source Initiative (OSI Definition)</a> &amp; <a href="https://csrc.nist.gov/pubs/sp/800/145/final" target="_blank" rel="noopener noreferrer" style="color:var(--berry);font-weight:700;">NIST SP 800-145 (Cloud Computing)</a>
+  </footer>
+</div>
+
+<script>
+function fmt(n) { return "₹" + n.toLocaleString("en-IN"); }
+function calcTCO() {
+  const bu = +document.getElementById("buyUpfront").value;
+  const bm = +document.getElementById("buyMaint").value;
+  const lm = +document.getElementById("leaseMo").value;
+  const os = +document.getElementById("ossSetup").value;
+  const oy = +document.getElementById("ossYr").value;
+
+  document.getElementById("vBuyUp").textContent = bu.toLocaleString("en-IN");
+  document.getElementById("vBuyM").textContent = bm.toLocaleString("en-IN");
+  document.getElementById("vLease").textContent = lm.toLocaleString("en-IN");
+  document.getElementById("vOssS").textContent = os.toLocaleString("en-IN");
+  document.getElementById("vOssY").textContent = oy.toLocaleString("en-IN");
+
+  const tBuy = bu + bm * 3, y1Buy = bu + bm;
+  const tLease = lm * 36, y1Lease = lm * 12;
+  const tOss = os + oy * 3, y1Oss = os + oy;
+  const mx = Math.max(tBuy, tLease, tOss, 1);
+
+  document.getElementById("tBuy").textContent = fmt(tBuy);
+  document.getElementById("y1Buy").textContent = fmt(y1Buy);
+  document.getElementById("tLease").textContent = fmt(tLease);
+  document.getElementById("y1Lease").textContent = fmt(y1Lease);
+  document.getElementById("tOss").textContent = fmt(tOss);
+  document.getElementById("y1Oss").textContent = fmt(y1Oss);
+
+  document.getElementById("bBuy").style.width = Math.max(12, Math.round(tBuy / mx * 100)) + "%";
+  document.getElementById("bLease").style.width = Math.max(12, Math.round(tLease / mx * 100)) + "%";
+  document.getElementById("bOss").style.width = Math.max(12, Math.round(tOss / mx * 100)) + "%";
+
+  const best = [{name:"Buy (Perpetual)", v:tBuy}, {name:"Lease (SaaS)", v:tLease}, {name:"Open-Source", v:tOss}].sort((a,b)=>a.v-b.v)[0];
+  document.getElementById("tcoNote").textContent = `Lowest 3-Year TCO: ${best.name} at ${fmt(best.v)} (remember to also weigh support & tech skills!).`;
+}
+calcTCO();
+
+function recommend() {
+  const b = document.getElementById("qBudget").value;
+  const t = document.getElementById("qTech").value;
+  const s = document.getElementById("qScale").value;
+  const c = document.getElementById("qCustom").value;
+  let pick = "Lease (SaaS)", color = "var(--pink)", why = "";
+  if (t === "yes" && (c === "yes" || b === "low")) {
+    pick = "Open-Source (OSS)"; color = "var(--lime)";
+    why = "Your in-house tech skills unlock ₹0 license fees, source-code customization rights, and lower vendor lock-in.";
+  } else if (b === "high" && s === "steady" && c === "no") {
+    pick = "Buy (Perpetual License)"; color = "var(--cyan)";
+    why = "With a steady team and strong upfront budget, a one-time perpetual license avoids endless monthly fees over 3+ years.";
+  } else {
+    pick = "Lease (SaaS Subscription)"; color = "var(--pink)";
+    why = "Low Year-1 entry cost, automatic cloud updates, elastic scaling, and plan-based vendor support fit non-technical or fast-growing teams.";
+  }
+  const el = document.getElementById("recResult");
+  el.style.background = color;
+  el.innerHTML = `<div class="eyebrow" style="color:var(--ink);">RECOMMENDED MODEL</div>
+    <h3 style="font-size:24px; margin-bottom:8px;">${pick}</h3>
+    <p style="font-size:15px;">${why}</p>`;
+}
+
+const quizData = [
+  { q: "1. What does TCO (Total Cost of Ownership) measure?", opts: ["Only the Day-1 sticker price", "All lifecycle costs: license, setup, hosting, training & support", "Only monthly internet bills"], ans: 1, exp: "TCO includes hidden ongoing costs like hosting, maintenance, and training—not just the sticker price." },
+  { q: "2. Why is open-source software not always completely '₹0' in real business use?", opts: ["It secretly charges per-user royalties", "Teams may still pay for hosting, initial setup, and IT support", "It only works for 30 days"], ans: 1, exp: "Open-source has ₹0 license fees, but hosting, configuration, and support still factor into TCO." },
+  { q: "3. Which model usually scales seats up or down fastest for a seasonal team?", opts: ["Leasing (SaaS Subscription)", "Buying a fixed Perpetual License", "Writing a custom OS from scratch"], ans: 0, exp: "SaaS lets teams add or remove user licenses monthly with minimal friction." },
+  { q: "4. What is 'vendor lock-in'?", opts: ["A cybersecurity firewall feature", "High cost or difficulty switching your data/workflow away from one provider", "Buying software from a local store"], ans: 1, exp: "Proprietary formats or contracts can make migrating away from a single vendor expensive." },
+  { q: "5. In our Bean & Byte Café case study, why did Open-Source edge out SaaS?", opts: ["SaaS had zero features", "The café had a ₹40k Year-1 cap, a tech-savvy co-founder, and wanted custom student discounts", "Buying was illegal"], ans: 1, exp: "Open-Source scored 7.85/10 vs. SaaS 7.70/10 because of the tight budget + available tech skill." },
+  { q: "6. When is Buying (Perpetual License) often the strongest fit?", opts: ["When requirements change weekly and budget is tiny", "When team size is steady for years, offline control matters, and upfront budget is available", "When you want to edit the vendor's source code"], ans: 1, exp: "Steady, predictable usage over 3–5+ years can make a one-time purchase cheaper than endless subscriptions." }
+];
+
+let answered = new Set(), score = 0;
+function renderQuiz() {
+  answered = new Set(); score = 0;
+  document.getElementById("scoreBar").textContent = `Score: 0 / 0 answered (${quizData.length} total)`;
+  const qList = document.getElementById("quizList");
+  qList.innerHTML = "";
+  quizData.forEach((item, qi) => {
+    const box = document.createElement("div");
+    box.className = "q-block";
+    let html = `<div style="font-weight:700; margin-bottom:6px;">${item.q}</div>`;
+    item.opts.forEach((opt, oi) => {
+      html += `<button type="button" class="opt-btn" onclick="answerQ(${qi},${oi},this)">${opt}</button>`;
+    });
+    html += `<div class="feedback" id="q-fb-${qi}" aria-live="polite"></div>`;
+    box.innerHTML = html;
+    qList.appendChild(box);
+  });
+}
+function answerQ(qi, oi, btn) {
+  const item = quizData[qi];
+  const parent = btn.parentElement;
+  if (answered.has(qi)) return;
+  answered.add(qi);
+  const ok = oi === item.ans;
+  if (ok) score++;
+  btn.classList.add(ok ? "correct" : "wrong");
+  if (!ok) parent.querySelectorAll(".opt-btn")[item.ans].classList.add("correct");
+  document.getElementById("q-fb-" + qi).textContent = (ok ? "✅ Correct! " : "❌ Not quite. ") + item.exp;
+  document.getElementById("scoreBar").textContent = `Score: ${score} / ${answered.size} answered (${quizData.length} total)`;
+}
+renderQuiz();
+</script>
+</body>
+</html>
