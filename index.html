@@ -87,6 +87,7 @@
   .opt-btn.correct { background: var(--lime); font-weight: 700; }
   .opt-btn.wrong { background: var(--coral); }
   .feedback { margin-top: 8px; font-family: Menlo, monospace; font-size: 12.5px; font-weight: 700; }
+  .tag { display:inline-block; font-family:Menlo,monospace; font-size:10.5px; font-weight:700; padding:2px 7px; border:1.5px solid var(--ink); border-radius:6px; margin-left:6px; vertical-align:middle; }
   footer { text-align: center; font-family: Menlo, monospace; font-size: 12px; color: #57544A; margin-top: 32px; }
 </style>
 </head>
@@ -106,6 +107,22 @@
     <a class="btn bg-purple" href="#glossary">5. Glossary</a>
   </nav>
 
+  <!-- QUICK SUMMARY BAR (Added from Classmate Feedback v2.0) -->
+  <section id="summary" class="card" style="padding:16px 20px;">
+    <div class="eyebrow">QUICK SUMMARY · THE 3 SOFTWARE MODELS IN 10 SECONDS</div>
+    <div class="grid-3">
+      <div class="subcard bg-cyan" style="padding:12px 14px;">
+        <strong>🏷️ Buy (Perpetual):</strong> Pay once upfront for a license to use a specific version indefinitely. Best for steady, offline teams.
+      </div>
+      <div class="subcard bg-pink" style="padding:12px 14px;">
+        <strong>☁️ Lease (SaaS):</strong> Pay monthly/yearly for vendor-hosted cloud apps, automatic updates &amp; plan-based support. Best for fast scaling.
+      </div>
+      <div class="subcard bg-lime" style="padding:12px 14px;">
+        <strong>🔓 Open-Source (OSS):</strong> ₹0 license fee under OSI terms (MIT/Apache/GPL) with code customization rights; budget for setup/hosting.
+      </div>
+    </div>
+  </section>
+
   <!-- 1. INTERACTIVE 3-YEAR TCO CALCULATOR -->
   <section id="tco" class="card bg-yellow">
     <div class="eyebrow">👉 START HERE · INTERACTIVE 1 · TOTAL COST OF OWNERSHIP</div>
@@ -113,19 +130,19 @@
     <p style="margin-bottom:14px;">Adjust the sliders (pre-loaded with our fictional <strong>Bean &amp; Byte Campus Café</strong> numbers) to see how upfront vs. recurring costs compare over 3 years:</p>
     <div class="grid-2">
       <div class="subcard">
-        <label for="buyUpfront">Buy — Upfront License (₹): <span id="vBuyUp">60000</span></label>
+        <label for="buyUpfront">Buy — Upfront License (₹): <span id="vBuyUp">60000</span> <span class="tag bg-cyan">ONE-TIME</span></label>
         <input id="buyUpfront" type="range" min="10000" max="150000" step="5000" value="60000" oninput="calcTCO()">
 
-        <label for="buyMaint">Buy — Yearly Maintenance (₹/yr): <span id="vBuyM">8000</span></label>
+        <label for="buyMaint">Buy — Yearly Maintenance (₹/yr): <span id="vBuyM">8000</span> <span class="tag bg-yellow">REPEATS YEARLY</span></label>
         <input id="buyMaint" type="range" min="0" max="30000" step="1000" value="8000" oninput="calcTCO()">
 
-        <label for="leaseMo">Lease (SaaS) — Monthly Fee (₹/mo): <span id="vLease">2500</span></label>
+        <label for="leaseMo">Lease (SaaS) — Monthly Fee (₹/mo): <span id="vLease">2500</span> <span class="tag bg-pink">REPEATS MONTHLY</span></label>
         <input id="leaseMo" type="range" min="500" max="10000" step="250" value="2500" oninput="calcTCO()">
 
-        <label for="ossSetup">Open-Source — One-Time Setup (₹): <span id="vOssS">15000</span></label>
+        <label for="ossSetup">Open-Source — Initial Setup (₹): <span id="vOssS">15000</span> <span class="tag bg-lime">ONE-TIME</span></label>
         <input id="ossSetup" type="range" min="0" max="50000" step="1000" value="15000" oninput="calcTCO()">
 
-        <label for="ossYr">Open-Source — Hosting &amp; IT Support (₹/yr): <span id="vOssY">6000</span></label>
+        <label for="ossYr">Open-Source — Hosting &amp; IT Support (₹/yr): <span id="vOssY">6000</span> <span class="tag bg-yellow">REPEATS YEARLY</span></label>
         <input id="ossYr" type="range" min="0" max="30000" step="1000" value="6000" oninput="calcTCO()">
       </div>
 
@@ -146,6 +163,7 @@
           </div>
         </div>
         <div id="tcoNote" aria-live="polite" style="background:#FAF6EE; border:2px solid var(--ink); border-radius:10px; padding:10px 12px; font-family:Menlo,monospace; font-size:12px; font-weight:700;"></div>
+        <div style="margin-top:10px; background:#FFF6C7; border:2px solid var(--ink); border-radius:10px; padding:9px 12px; font-size:13px;"><strong>💡 When SaaS costs change:</strong> Adding 3 seasonal staff at ₹500/seat/mo lifts SaaS from ₹2,500 to ₹4,000/mo (+₹54k over 3 yrs), and annual vendor price increases also raise recurring spend.</div>
       </div>
     </div>
   </section>
@@ -195,6 +213,7 @@
     <div class="eyebrow">INTERACTIVE 3 · FICTIONAL ILLUSTRATIVE CASE STUDY</div>
     <h2>Bean &amp; Byte Campus Café — Weighted Scorecard ☕</h2>
     <p style="margin-bottom:14px;">A fictional 5-staff student-run campus café with a <strong>₹40,000 Year-1 cap</strong> and one tech-savvy co-founder scored all three POS &amp; inventory options (weighted out of 10):</p>
+    <div style="background:#FFF6C7; border:2px solid var(--ink); border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:14px;"><strong>⚖️ What the weights mean:</strong> Weights total <strong>100%</strong> and show business priority—Cost gets <strong>30%</strong> (strict ₹40k cap), Ease of Use 25%, Scalability 20%, Support 15%, Customization 10%. Each 1–10 score is multiplied by its weight and summed.</div>
     <div class="grid-3">
       <div class="subcard bg-cyan">
         <div class="eyebrow" style="color:var(--ink);">OPTION A · BUY (PERPETUAL)</div>
@@ -289,21 +308,26 @@ function recommend() {
   const s = document.getElementById("qScale").value;
   const c = document.getElementById("qCustom").value;
   let pick = "Lease (SaaS)", color = "var(--pink)", why = "";
+  let flip = "";
   if (t === "yes" && (c === "yes" || b === "low")) {
     pick = "Open-Source (OSS)"; color = "var(--lime)";
     why = "Your in-house tech skills unlock ₹0 license fees, source-code customization rights, and lower vendor lock-in.";
+    flip = "Close call with Lease (SaaS)? Flip to SaaS if your tech person leaves or if downtime hurts more than monthly fees.";
   } else if (b === "high" && s === "steady" && c === "no") {
     pick = "Buy (Perpetual License)"; color = "var(--cyan)";
     why = "With a steady team and strong upfront budget, a one-time perpetual license avoids endless monthly fees over 3+ years.";
+    flip = "Close call with Lease (SaaS)? Flip to SaaS if team size becomes unpredictable or you need continuous cloud features.";
   } else {
     pick = "Lease (SaaS Subscription)"; color = "var(--pink)";
     why = "Low Year-1 entry cost, automatic cloud updates, elastic scaling, and plan-based vendor support fit non-technical or fast-growing teams.";
+    flip = "Close call with Buy or OSS? Flip to Buy if usage stays steady 4+ yrs, or OSS once you have in-house IT skills.";
   }
   const el = document.getElementById("recResult");
   el.style.background = color;
   el.innerHTML = `<div class="eyebrow" style="color:var(--ink);">RECOMMENDED MODEL</div>
     <h3 style="font-size:24px; margin-bottom:8px;">${pick}</h3>
-    <p style="font-size:15px;">${why}</p>`;
+    <p style="font-size:15px; margin-bottom:10px;">${why}</p>
+    <div style="background:#FFFFFF; border:2px solid var(--ink); border-radius:10px; padding:8px 10px; font-size:13px;"><strong>⚖️ Close-call guide:</strong> ${flip}</div>`;
 }
 
 const quizData = [
